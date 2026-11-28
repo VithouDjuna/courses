@@ -29,5 +29,5 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
       - name: Log Gradle version
-        if: success()
+        if: failure()
         run: ./gradlew --version

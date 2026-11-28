@@ -14,12 +14,18 @@ on:
       - 'release/**'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build & test
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - run: echo '${{ github.workflow }}-${{ github.ref }}'
+        name: print github workflow and ref
       - uses: actions/checkout@v7
         name: Check out the code
       - uses: actions/setup-java@v6

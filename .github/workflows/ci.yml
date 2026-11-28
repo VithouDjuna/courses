@@ -38,6 +38,7 @@ jobs:
     strategy:
       matrix:
         jdk: ['17', '21']
+        os: [ubuntu-latest, windows-latest]
       fail-fast: false
     steps:
       - uses: actions/checkout@v7
@@ -58,9 +59,3 @@ jobs:
       - name: Log Gradle version
         if: failure()
         run: ./gradlew --version
-      - name: Fail on 17 (temporary)
-        if: matrix.jdk == '17'
-        run: exit 1
-      - name: Slow on 21 (temporary)
-        if: matrix.jdk == '21'
-        run: sleep 60

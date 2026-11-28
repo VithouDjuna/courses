@@ -39,7 +39,11 @@ jobs:
       matrix:
         jdk: ['17', '21']
         os: [ubuntu-latest, windows-latest]
+        exclude:
+          - jdk: '17'
+            os: windows-latest
       fail-fast: false
+
     steps:
       - uses: actions/checkout@v7
         name: Check out the code

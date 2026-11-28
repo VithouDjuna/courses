@@ -28,11 +28,4 @@ class PriceCalculatorTest {
     void rejectsDiscountOver100() {
         assertThrows(IllegalArgumentException.class, () -> calculator.applyDiscount(100.0, 150.0));
     }
-
-    @Test
-    void waitsForever() throws InterruptedException {
-        while (true) {
-            Thread.sleep(1000);   // bug: loop never ends
-        }
-    }
 }

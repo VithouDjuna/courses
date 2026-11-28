@@ -22,6 +22,8 @@ jobs:
         name: Check Java version
       - name: Setup gradle
         uses: gradle/actions/setup-gradle@v6
+      - name: Grant gradle executable
+        run: chmod +x ./gradlew
       - name: Build with Gradle
         run: ./gradlew build
       - name: Log Gradle version

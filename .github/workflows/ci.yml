@@ -1,14 +1,26 @@
 name: CI exercises
 on:
   push:
-    paths-ignore:
-      - '**.md'
+    paths:
+      - 'src/**'
+      - 'settings.gradle'
+      - '.github/workflows/ci.yml'
+      - build.gradle
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
     branches:
       - master
       - 'release/**'
   pull_request:
-    paths-ignore:
-      - '**.md'
+    paths:
+      - 'src/**'
+      - 'settings.gradle'
+      - '.github/workflows/ci.yml'
+      - build.gradle
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
     branches:
       - master
       - 'release/**'
@@ -16,23 +28,24 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{github.event_name == 'pull_request'}}
 
 jobs:
   build:
     name: Build & test
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      matrix:
+        jdk: ['17', '21']
     steps:
-      - run: echo '${{github.event_name}}'
-        name: print github workflow and ref
       - uses: actions/checkout@v7
         name: Check out the code
       - uses: actions/setup-java@v6
-        name: Set up JDK 21
+        name: Set up JDK ${{ matrix.jdk }}
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: ${{matrix.jdk}}
       - run: java --version
         name: Check Java version
       - name: Set up Gradle

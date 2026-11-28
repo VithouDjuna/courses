@@ -38,6 +38,7 @@ jobs:
     strategy:
       matrix:
         jdk: ['17', '21']
+      fail-fast: false
     steps:
       - uses: actions/checkout@v7
         name: Check out the code

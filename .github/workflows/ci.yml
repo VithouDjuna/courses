@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: echo '${{github}}'
+      - run: echo '${{github.event}}'
         name: print github workflow and ref
       - uses: actions/checkout@v7
         name: Check out the code

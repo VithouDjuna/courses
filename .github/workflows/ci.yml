@@ -1,6 +1,8 @@
 name: CI exercises
 on:
   push:
+    paths-ignore:
+      - '**.md'
     branches:
       - master
       - 'release/**'

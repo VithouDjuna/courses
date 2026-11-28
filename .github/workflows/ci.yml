@@ -25,6 +25,8 @@ jobs:
         name: Check Java version
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.event.repository != null && !(github.ref_name == github.event.repository.default_branch || startsWith(github.ref_name, 'release/')) }}
       - name: Build with Gradle
         run: ./gradlew build
       - name: Log Gradle version

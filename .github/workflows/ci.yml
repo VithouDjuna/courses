@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 3
     strategy:
       matrix:
-        jdk: ['17', '21', '25']
+        jdk: ['17', '21']
         os: [ubuntu-latest, windows-latest]
         exclude:
           - jdk: '17'

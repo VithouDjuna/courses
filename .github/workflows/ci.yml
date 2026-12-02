@@ -42,6 +42,7 @@ jobs:
         exclude:
           - jdk: '17'
             os: windowos
+        include:
           - jdk: '25'
             os: macos
       fail-fast: false

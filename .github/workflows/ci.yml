@@ -50,7 +50,7 @@ jobs:
       cancel-in-progress: true
       group: build-${{github.workflow}}-${{github.ref}}-${{matrix.jdk}}-${{matrix.os}}
     steps:
-      - run: echo "os=${{ matrix.os }} jdk='${{ matrix.jdk }}'"
+      - run: echo "os=${{ matrix.os }} jdk='${{ matrix.jdk }}' 123"
       - uses: actions/checkout@v7
         name: Check out the code
       - uses: actions/setup-java@v6

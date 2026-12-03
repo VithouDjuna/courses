@@ -44,9 +44,10 @@ jobs:
             os: windowos
         include:
           - os: macos-latest
+            jdk: 21
       fail-fast: false
-
     steps:
+      - run: echo "ref=${{github.ref}} group=build-${{github.ref}} os=${{matrix.os}} jdk=${{matrix.jdk}}"
       - run: echo "os=${{ matrix.os }} jdk='${{ matrix.jdk }}'"
       - uses: actions/checkout@v7
         name: Check out the code
